@@ -142,7 +142,13 @@ Un pseudo mal écrit ou un compte supprimé est signalé dans la fenêtre du bot
 
 ### Le garder allumé 24 h/24
 
-Le bot ne marche que si `npm start` tourne quelque part. Si tu éteins ton PC, les niveaux, les vocaux perso, les tickets et les news s'arrêtent. Pour qu'il tourne en permanence, installe le dossier sur un petit serveur (VPS), avec Node.js 22.13 ou plus.
+Le bot tourne sur Render, service gratuit `jarvis-marvel-bot` (Frankfurt). Le PC peut être éteint.
+
+- **Ne lance pas `npm start` sur ton PC en même temps** : le bot répondrait en double. Suspends d'abord le service sur Render (Settings → Suspend).
+- **Heures gratuites** : 750 h par mois pour tous les services gratuits du compte. Deux bots allumés en permanence en demandent environ 1 490 : une fois le quota épuisé, Render coupe les deux jusqu'au 1er du mois.
+- **Données** : Render efface les fichiers à chaque redémarrage. Le bot poste donc une copie dans 💾・sauvegarde-bot (toutes les 5 min s'il y a du nouveau) et la relit au démarrage. Ne supprime pas ces messages.
+- **Mise à jour** : envoie les changements sur GitHub, puis Render → Manual Deploy → Deploy latest commit.
+- **Autre machine Linux** : `installation/installer.sh` (pas encore testé en conditions réelles).
 
 Le dossier `data/` contient la mémoire du bot : XP, casiers, tickets, watch parties. Garde-le si tu déplaces le bot.
 
