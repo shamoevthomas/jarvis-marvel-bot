@@ -1,8 +1,8 @@
 // @ts-check
-// Hébergement en ligne (Render, offre gratuite) :
-//  - une petite page web, sans laquelle Render croit le bot en panne ;
-//  - une visite de cette page toutes les 10 min, sinon Render l'endort ;
-//  - une copie des données dans un salon privé du staff, car Render efface
+// Hébergement en ligne (Koyeb ou Render, offre gratuite) :
+//  - une petite page web, sans laquelle l'hébergeur croit le bot en panne ;
+//  - une visite de cette page toutes les 10 min, sinon il l'endort ;
+//  - une copie des données dans un salon privé du staff, car il efface
 //    les fichiers à chaque redémarrage. Elle est relue au démarrage.
 // Sur un PC, rien de tout ça n'est actif.
 
@@ -21,7 +21,9 @@ const TOUTES_LES = 5 * 60 * 1000;
 const REVEIL = 10 * 60 * 1000;
 const GARDER = 3;
 
-const enLigne = () => Boolean(process.env.RENDER);
+const enLigne = () => Boolean(process.env.KOYEB_APP_NAME || process.env.RENDER);
+/** Adresse publique du bot, donnée par l'hébergeur. */
+const adresse = () => (process.env.KOYEB_PUBLIC_DOMAIN ? `https://${process.env.KOYEB_PUBLIC_DOMAIN}` : process.env.RENDER_EXTERNAL_URL || null);
 
 /** @param {() => boolean} pret */
 function demarrerPageWeb(pret) {
@@ -31,7 +33,7 @@ function demarrerPageWeb(pret) {
     rep.end(pret() ? 'Bot en ligne.' : 'Bot en cours de démarrage.');
   });
   serveur.listen(Number(process.env.PORT), '0.0.0.0');
-  const url = process.env.RENDER_EXTERNAL_URL;
+  const url = adresse();
   if (url) {
     setInterval(() => {
       fetch(url, { signal: AbortSignal.timeout(20000) }).then((r) => r.arrayBuffer()).catch((e) => console.error('[hébergement] réveil :', e.message));
