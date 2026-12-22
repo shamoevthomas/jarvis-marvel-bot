@@ -1,0 +1,30 @@
+{
+  "name": "kit-serveur-discord",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Construit un serveur Discord à partir de serveur.yaml, et le bot qui l'anime (rôles, niveaux, watch parties, vocaux perso, tickets, news, modération).",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning src/bot/index.js",
+    "plan": "node src/construire.js --plan",
+    "construire": "node src/construire.js",
+    "lien": "node src/lien-invitation.js",
+    "verifier": "tsc -p jsconfig.json"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "dependencies": {
+    "@expo-google-fonts/barlow-condensed": "^0.4.1",
+    "@expo-google-fonts/bebas-neue": "^0.4.1",
+    "@resvg/resvg-js": "^2.6.2",
+    "discord.js": "^14.28.1",
+    "dotenv": "^16.4.5",
+    "fast-xml-parser": "^5.12.1",
+    "gifenc": "^1.0.3",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0"
+  }
+}

@@ -1,0 +1,642 @@
+# ═══════════════════════════════════════════════════════════════════
+#  MARVEL DISCORD UNIVERSE | FR — description du serveur
+#  Modifie ce fichier, puis :
+#     npm run plan        → montre ce qui va être créé (ne touche à rien)
+#     npm run construire  → construit / met à jour le serveur
+#  Relançable à volonté : ce qui existe est mis à jour, rien n'est doublé.
+# ═══════════════════════════════════════════════════════════════════
+
+serveur:
+  nom: "Marvel Discord Universe | FR"
+  description: "La communauté francophone des fans de Marvel : films, séries, comics et jeux."
+  # icone: "icone.png"          # image carrée (PNG/JPG), chemin depuis ce dossier
+  # faible | moyen | eleve | tres_eleve  (moyen = compte Discord de +5 min)
+  verification: moyen
+  # Mode Communauté de Discord : nécessaire pour les salons d'annonces,
+  # les conférences et les forums.
+  communaute: true
+  salon_regles: regles              # salon des règles (mode Communauté)
+  salon_mises_a_jour: maj-discord   # messages de Discord aux admins (mode Communauté)
+  salon_systeme: arrivees           # messages de boost de Discord
+  masquer_arrivees_discord: true    # le bot accueille lui-même (section bot → bienvenue)
+  role_proprietaire: Fondateur      # donné automatiquement au propriétaire du serveur
+  # Vérification des nouveaux : sans ce rôle, on ne voit que les règles.
+  # Sous les règles, un bouton montre un code en image à recopier ; code bon,
+  # le bot donne ce rôle (tout le serveur s'ouvre). Détails : bot → verification.
+  # Les membres déjà là le reçoivent automatiquement la première fois.
+  role_verifie: "✅ Vérifié"
+  # Supprime les salons absents de ce fichier (les « général » par défaut).
+  # Le script affiche la liste et demande avant.
+  supprimer_salons_absents: true
+  # Jamais supprimés : les salons que créeront tes autres bots (* = n'importe quoi)
+  salons_proteges: ["ticket-*", "closed-*", "transcript*"]
+  modele:
+    nom: "Communauté Marvel FR"
+    description: "Infos, films et séries, comics, jeux, vocal, support, staff."
+
+# ───────────────────────────────────────────────────────────────────
+#  RÔLES — du plus haut au plus bas
+#  permissions : admin | moderation | aucune | liste de permissions Discord
+#  separe : affiché à part dans la liste des membres
+#  mentionnable : tout le monde peut le @mentionner
+#  ancien_nom : pour RENOMMER un rôle sans le recréer (ses membres le gardent)
+# ───────────────────────────────────────────────────────────────────
+roles:
+  # Équipe
+  - nom: Fondateur
+    couleur: "#E62429"
+    permissions: admin
+    separe: true
+  - nom: Modérateur
+    couleur: "#3498DB"
+    permissions: moderation
+    separe: true
+  - nom: Animateur
+    couleur: "#F39C12"
+    permissions: [CreateEvents, ManageEvents, MentionEveryone, MuteMembers, MoveMembers, PrioritySpeaker]
+    separe: true
+
+  # Niveaux : donnés par le bot selon l'activité (messages + vocal).
+  # Pas de couleur, pour que la couleur d'équipe reste visible.
+  - nom: "⚡ Légende"
+    couleur: "#F1C40F"
+    separe: true
+  - nom: "🦸 Héros"
+  - nom: "🕶️ Agent du S.H.I.E.L.D."
+  - nom: "🔰 Recrue"
+
+  # Équipes de fans (choisies avec les boutons de {#roles})
+  - nom: "🛡️ Avengers"
+    couleur: "#C0392B"
+  - nom: "🧬 X-Men"
+    couleur: "#F1C40F"
+  - nom: "🌌 Gardiens de la Galaxie"
+    couleur: "#8E44AD"
+  - nom: "🕷️ Spider-Verse"
+    couleur: "#E74C3C"
+  - nom: "💀 Vilains"
+    couleur: "#2C3E50"
+
+  # Accès spoilers : « je suis à jour, on peut m'en parler ».
+  # Aucun rôle n'est mentionnable par les membres : seuls le staff et le bot
+  # peuvent les @mentionner (pas de spam de notifications).
+  # Chacun ouvre ses salons de la ⚠️ ZONE SPOILERS. Ne donnent PAS les leaks.
+  - nom: "🎬 À jour Films"
+  - nom: "📺 À jour Séries"
+  - nom: "📚 À jour Comics"
+  # Leaks : infos non officielles sur ce qui n'est pas encore sorti
+  - nom: "🕵️ Leaks"
+
+  # Notifications (chacun choisit les siennes)
+  - nom: "🔔 Annonces"
+  - nom: "🔔 News Marvel"
+  - nom: "🔔 Watch party"
+  - nom: "🔔 Événements"
+
+  # Donné par le bot quand le code de vérification est bon (serveur → role_verifie)
+  - nom: "✅ Vérifié"
+
+# Rôles qui voient et écrivent partout (en plus des admins)
+staff: [Fondateur, Modérateur, Animateur]
+
+# Rôles créés par tes autres bots, utilisables dans "voir" et "ecrire"
+# (jamais modifiés). Ex. : roles_externes: ["Ticket Tool"]
+roles_externes: []
+
+# ───────────────────────────────────────────────────────────────────
+#  SALONS
+#  type : texte | vocal | forum | annonce | conference
+#  voir : membres (vérifiés) | everyone (même avant la vérification : les
+#         règles) | staff | liste de rôles (sinon : comme la catégorie)
+#  lecture_seule : seul le staff (et "ecrire") peut écrire
+#  lent : secondes entre deux messages · limite : places d'un vocal
+#  tags : étiquettes d'un forum · cle : nom court pour {#cle} dans les textes
+#  ancien_nom : pour RENOMMER sans recréer (sinon l'ancien est supprimé)
+#  garder_salons_ajoutes (catégorie) : les salons créés par le bot ou à la
+#    main dans cette catégorie ne sont jamais supprimés (vocaux perso, tickets…)
+# ───────────────────────────────────────────────────────────────────
+categories:
+
+  - nom: "👋 BIENVENUE"
+    voir: everyone
+    salons:
+      # Le seul salon visible avant la vérification (le bouton est sous les règles)
+      - nom: "📜・règles"
+        cle: regles
+        type: texte
+        lecture_seule: true
+        sujet: "Les règles du serveur. À lire avant de poster."
+        messages:
+          - titre: "📜 Règles de {serveur}"
+            couleur: "#E62429"
+            texte: |
+              Bienvenue dans l'univers ! Quelques règles pour que tout le monde passe un bon moment :
+
+              **1. Respect.** Pas d'insultes, de harcèlement ni de propos discriminatoires. On débat des films, pas des gens.
+              **2. Spoilers.** Ils sont autorisés uniquement dans les salons marqués ⚠️, ouverts aux membres « À jour » (rôles dans {#roles}). Partout ailleurs, zéro spoiler : cache le texte avec `||ton texte||` et coche « Marquer comme spoiler » sur les images.
+              **3. Leaks.** Les infos non officielles sur ce qui n'est pas encore sorti vont uniquement dans le salon 🕵️・leaks (rôle 🕵️ Leaks). Jamais ailleurs, même cachées.
+              **4. Pas de piratage.** Aucun lien de streaming, de téléchargement ou de fichier volé.
+              **5. Pas de pub.** Pas d'autopromotion ni de démarchage en privé sans accord du staff.
+              **6. Contenu adapté.** Pas de contenu NSFW ou choquant.
+              **7. Bon salon, bon sujet.** Films dans {#films}, séries dans {#series}, comics dans {#comics}, le reste dans {#discussion}.
+              **8. Le staff a le dernier mot.** Un souci ? Passe par {#support}.
+
+              Un manquement = avertissement, puis exclusion temporaire, puis bannissement.
+
+              **Pour entrer :** clique sur le bouton juste en dessous et recopie le code qui s'affiche. Le reste du serveur s'ouvre aussitôt.
+      - nom: "👋・arrivées"
+        cle: arrivees
+        type: texte
+        voir: membres
+        lecture_seule: true
+        sujet: "Les nouveaux héros qui rejoignent l'univers."
+      # Le bot y poste les boutons de rôles (section bot → roles_a_choisir)
+      - nom: "🎭・choisis-tes-rôles"
+        cle: roles
+        type: texte
+        voir: membres
+        lecture_seule: true
+        sujet: "Choisis ton équipe, tes accès spoilers et tes notifications."
+
+  - nom: "📢 INFOS"
+    voir: membres
+    salons:
+      - nom: "📢・annonces"
+        cle: annonces
+        type: annonce
+        lecture_seule: true
+        sujet: "Les annonces du serveur."
+      - nom: "📰・news-marvel"
+        cle: news
+        type: annonce
+        lecture_seule: true
+        sujet: "Bandes-annonces, dates de sortie, castings : toute l'actu Marvel."
+      - nom: "📅・événements"
+        cle: evenements
+        type: texte
+        lecture_seule: true
+        sujet: "Watch parties, avant-premières, marathons et soirées Marvel à venir."
+      - nom: "💡・suggestions"
+        cle: suggestions
+        type: forum
+        sujet: "Une idée pour le serveur ? Un post par suggestion."
+        tags: ["💡 Idée", "✅ Acceptée", "❌ Refusée"]
+
+  - nom: "💬 COMMUNAUTÉ"
+    voir: membres
+    salons:
+      - nom: "💬・discussion"
+        cle: discussion
+        type: texte
+        sujet: "Discussion générale, ZÉRO spoiler. Pour en parler, prends un rôle « À jour » dans {#roles}."
+      # Le film du moment, juste sous la discussion : spoilers autorisés,
+      # réservé aux membres 🎬 À jour Films (comme les autres salons spoilers)
+      - nom: "⚠️・avengers-doomsday-spoilers"
+        cle: doomsday
+        type: texte
+        voir: ["🎬 À jour Films"]
+        sujet: "⚠️ SPOILERS AUTORISÉS sur Avengers: Doomsday, le film du moment : fin, morts, caméos, scènes post-génériques. Pas encore vu ? Ne lis pas."
+        messages:
+          - titre: "⚠️ Avengers: Doomsday : SPOILERS"
+            couleur: "#E67E22"
+            epingle: true
+            texte: |
+              **Ici, tout est spoil.** C'est le film du moment, alors il a son salon pour en parler sans se retenir : l'histoire, la fin, les morts, les caméos, les scènes post-génériques.
+
+              • Tu vois ce salon parce que tu as le rôle 🎬 À jour Films.
+              • **Pas encore vu le film ?** Ne descends pas plus bas, reviens après ta séance.
+              • Les **leaks** sur la suite (Secret Wars…) restent dans 🕵️・leaks.
+      - nom: "🙋・présentations"
+        cle: presentations
+        type: texte
+        lent: 300
+        sujet: "Présente-toi à la communauté."
+        messages:
+          - titre: "🙋 Présente-toi !"
+            couleur: "#E62429"
+            epingle: true
+            texte: |
+              Copie ce modèle et complète-le :
+
+              **Pseudo :**
+              **Personnage préféré :**
+              **Film ou série préféré(e) :**
+              **Fan depuis :**
+              **Équipe :** Avengers, X-Men, Gardiens, Spider-Verse ou Vilains ?
+      - nom: "🆙・niveaux"
+        cle: niveaux
+        type: texte
+        lecture_seule: true
+        sujet: "Les passages de niveau. Ton niveau : /niveau · Classement : /classement"
+      - nom: "😂・memes"
+        type: texte
+        sujet: "Les memes Marvel. Spoilers interdits ici aussi."
+      - nom: "📌・pinterest"
+        cle: pinterest
+        ancien_nom: "🎨・fan-art"     # renommé sans perdre les images déjà postées
+        type: texte
+        sujet: "Fan arts, fonds d'écran, montages, photos : ici, que des images. Vote avec ⭐ : la plus étoilée devient l'image de la semaine (dimanche 20h). Pour en parler, ouvre un fil sur l'image."
+      - nom: "📸・collections"
+        type: texte
+        sujet: "Figurines, comics, posters : montre ta collection."
+
+  # Un QG privé par équipe (visible seulement par ses membres et le staff)
+  - nom: "🏰 QG DES ÉQUIPES"
+    voir: ["🛡️ Avengers", "🧬 X-Men", "🌌 Gardiens de la Galaxie", "🕷️ Spider-Verse", "💀 Vilains"]
+    salons:
+      - nom: "🛡️・qg-avengers"
+        voir: ["🛡️ Avengers"]
+        sujet: "Le QG des Avengers. Rassemblement !"
+      - nom: "🧬・qg-x-men"
+        voir: ["🧬 X-Men"]
+        sujet: "L'Institut Xavier. Mutants uniquement."
+      - nom: "🌌・qg-gardiens"
+        voir: ["🌌 Gardiens de la Galaxie"]
+        sujet: "À bord du Milano. Nous s'appelons Groot."
+      - nom: "🕷️・qg-spider-verse"
+        voir: ["🕷️ Spider-Verse"]
+        sujet: "Le QG de toutes les Terres araignées."
+      - nom: "💀・repaire-des-vilains"
+        voir: ["💀 Vilains"]
+        sujet: "Le repaire des Vilains. Les héros ne sont pas les bienvenus."
+
+  - nom: "🎬 FILMS & SÉRIES"
+    voir: membres
+    salons:
+      - nom: "🎬・films"
+        cle: films
+        type: texte
+        sujet: "Les films Marvel SANS spoiler : bandes-annonces, attentes, avis. À jour ? Rôle 🎬 À jour Films dans {#roles}."
+      - nom: "📺・séries"
+        cle: series
+        type: texte
+        sujet: "Les séries Marvel SANS spoiler. À jour ? Rôle 📺 À jour Séries dans {#roles}."
+
+  # Les vocaux des watch parties créées par les membres arrivent ici
+  - nom: "🍿 WATCH PARTIES"
+    voir: membres
+    garder_salons_ajoutes: true
+    salons:
+      - nom: "🍿・watch-party"
+        cle: watch-party
+        type: texte
+        sujet: "Organise ta watch party avec le menu du bot (dès le niveau 5). Pas de spoiler avant la séance !"
+      - nom: "🍿 Watch party"
+        cle: vocal-watch-party
+        type: vocal
+
+  # Invisible sans rôle : chacun ne voit que les salons de ses rôles « À jour » / Leaks
+  - nom: "⚠️ ZONE SPOILERS"
+    voir: ["🎬 À jour Films", "📺 À jour Séries", "📚 À jour Comics", "🕵️ Leaks"]
+    salons:
+      - nom: "⚠️・discussion-spoilers"
+        cle: discussion-spoilers
+        type: texte
+        voir: ["🎬 À jour Films", "📺 À jour Séries", "📚 À jour Comics"]
+        sujet: "⚠️ SPOILERS AUTORISÉS. Discussion générale : films, séries, comics, jeux."
+        messages:
+          - titre: "⚠️ Tu entres dans la zone spoilers"
+            couleur: "#E67E22"
+            epingle: true
+            texte: |
+              Tu vois cette zone parce que tu as pris au moins un rôle « À jour ». Ici, les spoilers sur **ce qui est sorti** sont autorisés.
+
+              • Indique de quoi tu parles en début de message (ex. « *Deadpool & Wolverine* : »).
+              • Quelqu'un n'est à jour que sur les films ? Pour une série ou un comic, va plutôt dans son salon dédié.
+              • Les **leaks** (ce qui n'est pas encore sorti) n'ont rien à faire ici : ils vont dans 🕵️・leaks.
+
+              Plus à jour ? Retire ton rôle dans {#roles} : la zone disparaît.
+      - nom: "🎬・films-spoilers"
+        cle: films-spoilers
+        type: texte
+        voir: ["🎬 À jour Films"]
+        sujet: "⚠️ SPOILERS AUTORISÉS sur les films sortis. Indique le film en début de message."
+      - nom: "📺・séries-spoilers"
+        cle: series-spoilers
+        type: texte
+        voir: ["📺 À jour Séries"]
+        sujet: "⚠️ SPOILERS AUTORISÉS sur les séries sorties. Indique la série et l'épisode."
+      - nom: "📚・comics-spoilers"
+        cle: comics-spoilers
+        type: texte
+        voir: ["📚 À jour Comics"]
+        sujet: "⚠️ SPOILERS AUTORISÉS sur les comics parus. Indique le titre et le numéro."
+      - nom: "🔮・théories"
+        cle: theories
+        type: forum
+        voir: ["🎬 À jour Films", "📺 À jour Séries", "📚 À jour Comics"]
+        sujet: "Une théorie = un post (spoilers autorisés sur ce qui est sorti). Pas de spoiler dans le titre."
+        tags: ["🎬 Film", "📺 Série", "📚 Comics", "🎮 Jeu"]
+      - nom: "📰・news-spoilers"
+        cle: news-spoilers
+        type: texte
+        lecture_seule: true
+        voir: ["🎬 À jour Films", "📺 À jour Séries", "📚 À jour Comics"]
+        sujet: "Les news qui spoilent (morts, fins, caméos…), postées automatiquement par le bot."
+      - nom: "📡・fil-leaks"
+        cle: fil-leaks
+        type: texte
+        lecture_seule: true
+        voir: ["🕵️ Leaks"]
+        sujet: "Les leaks et rumeurs repérés automatiquement par le bot. On en parle dans {#leaks}."
+      - nom: "🕵️・leaks"
+        cle: leaks
+        type: texte
+        voir: ["🕵️ Leaks"]
+        sujet: "🕵️ LEAKS : infos non officielles sur ce qui n'est pas encore sorti. Source obligatoire."
+        messages:
+          - titre: "🕵️ Bienvenue dans le salon des leaks"
+            couleur: "#2C3E50"
+            epingle: true
+            texte: |
+              Ici, on partage les infos **non officielles** sur ce qui n'est pas encore sorti : tournages, fuites, rumeurs d'insiders.
+
+              • **Source obligatoire**, avec sa fiabilité : rumeur, insider connu, confirmé.
+              • **L'info, pas les fichiers** : aucun lien vers une vidéo, une image ou un document volé ou piraté.
+              • **Rien ne sort d'ici** : pas de leak dans les autres salons, même caché avec `||barres||`.
+
+              Tu préfères la surprise ? Retire le rôle 🕵️ Leaks dans {#roles}.
+
+  - nom: "📚 COMICS"
+    voir: membres
+    salons:
+      - nom: "📚・comics"
+        cle: comics
+        type: texte
+        sujet: "Les comics Marvel, des classiques aux dernières sorties."
+      - nom: "📖・recommandations"
+        type: forum
+        sujet: "Quel comic lire ? Demande ou recommande ici."
+        tags: ["🆕 Débutant", "🔥 Incontournable", "🌀 Event", "📅 Nouveauté"]
+
+  - nom: "🎮 JEUX"
+    voir: membres
+    salons:
+      - nom: "🎮・jeux-marvel"
+        cle: jeux
+        type: texte
+        sujet: "Marvel Rivals, Marvel Snap et tous les jeux Marvel."
+      - nom: "🤝・recherche-de-team"
+        type: texte
+        lent: 60
+        sujet: "Trouve des coéquipiers : jeu, rang, horaires."
+
+  - nom: "🔊 VOCAL"
+    voir: membres
+    garder_salons_ajoutes: true      # les vocaux perso y sont créés
+    salons:
+      - nom: "➕ Crée ton vocal"
+        cle: createur-vocal
+        type: vocal
+      - nom: "🎙️ Discussion"
+        type: vocal
+      - nom: "🎮 Gaming 1"
+        type: vocal
+        limite: 6
+      - nom: "🎮 Gaming 2"
+        type: vocal
+        limite: 6
+      - nom: "🎤 Scène"
+        type: conference
+
+  - nom: "🎫 SUPPORT"
+    voir: membres
+    garder_salons_ajoutes: true      # les tickets y sont créés
+    salons:
+      - nom: "🎫・support"
+        cle: support
+        type: texte
+        lecture_seule: true
+        sujet: "Un problème, une question privée ? Ouvre un ticket ici."
+
+  - nom: "🛡️ STAFF"
+    voir: staff
+    salons:
+      - nom: "🛡️・staff"
+        cle: staff
+        type: texte
+        sujet: "Discussions internes de l'équipe."
+      - nom: "📋・logs"
+        cle: logs
+        type: texte
+        sujet: "Alertes de la modération automatique."
+      - nom: "📣・maj-discord"
+        cle: maj-discord
+        type: texte
+        sujet: "Messages de Discord aux administrateurs (mode Communauté)."
+      # Le bot hébergé en ligne y range une copie de ses données (XP, sanctions…)
+      - nom: "💾・sauvegarde-bot"
+        cle: sauvegarde
+        type: texte
+        lecture_seule: true
+        sujet: "Copie automatique des données du bot. Ne rien supprimer ici."
+      - nom: "🔊 Réunion staff"
+        type: vocal
+
+# ───────────────────────────────────────────────────────────────────
+#  MODÉRATION AUTOMATIQUE (AutoMod de Discord, aucun bot requis)
+#  Le staff n'est pas concerné par ces règles.
+# ───────────────────────────────────────────────────────────────────
+automod:
+  salon_alertes: logs
+  bloquer_invitations: true        # liens d'invitation vers d'autres serveurs
+  anti_spam: true                  # filtre anti-spam de Discord
+  mentions_max: 5                  # max 5 mentions par message
+  mots_interdits: []               # ex. ["mot1", "mot2"]
+
+# ═══════════════════════════════════════════════════════════════════
+#  LE BOT  →  npm start
+#  Un seul bot pour tout : rôles, niveaux, watch parties, vocaux perso,
+#  tickets, news et leaks, modération. Il doit rester allumé (24 h/24).
+#  Après une modification ici, redémarre-le (Ctrl+C puis npm start).
+# ═══════════════════════════════════════════════════════════════════
+bot:
+  nom: "J.A.R.V.I.S."              # nom du bot (Discord : 2 changements par heure max)
+  avatar: "assets/avatar.jpg"       # photo de profil, image carrée (PNG ou JPG)
+  statut: "le multivers"            # affiché : « Regarde le multivers »
+
+  # Accueil de chaque nouveau membre dans {#arrivees}, avec un GIF au hasard
+  # (dès que son code de vérification est bon)
+  bienvenue:
+    salon: arrivees
+    ping: "Bienvenue {membre} ! 👋"
+    titre: "🦸 Un nouveau héros rejoint le multivers !"
+    # {membre} = mention, {pseudo}, {serveur}, {numero} = nombre de membres, {#cle} = lien vers un salon
+    message: |
+      Salut {membre}, bienvenue sur **{serveur}** !
+
+      **1.** Lis les {#regles}
+      **2.** Choisis ton équipe, tes accès spoilers et tes notifications dans {#roles}
+      **3.** Présente-toi dans {#presentations}
+
+      Plus tu participes (messages, vocal), plus tu montes en niveau : dès le niveau 5, tu peux organiser tes propres watch parties 🍿
+    # GIF officiels de Marvel Studios (Giphy). Pour en ajouter : ouvre un GIF sur giphy.com,
+    # clic droit → « Copier l'adresse de l'image », colle l'adresse ici.
+    gifs:
+      - "https://media.giphy.com/media/7hWVND4wRjY4CRLqVj/giphy.gif"   # Quatre Fantastiques
+      - "https://media.giphy.com/media/01nYKGHaJNECnL96Ei/giphy.gif"   # Quatre Fantastiques
+      - "https://media.giphy.com/media/KRj5fcN6lgXwtt5N7E/giphy.gif"   # X-Men
+      - "https://media.giphy.com/media/jeypEnZltv7HnASSg2/giphy.gif"   # Black Panther
+      - "https://media.giphy.com/media/ZytPvk8ZngLpTtip53/giphy.gif"   # Marvel Television
+      - "https://media.giphy.com/media/odc34X4SojAxRlfK6s/giphy.gif"   # Loki
+      - "https://media.giphy.com/media/NAAyUjkKc5Z92QCOd4/giphy.gif"   # Mobius (Loki)
+      - "https://media.giphy.com/media/PtOOJq1fAwuTrNpLW0/giphy.gif"   # Super-héros
+      - "https://media.giphy.com/media/LWuPW0yi40IoSqXjux/giphy.gif"   # « Turn around »
+      - "https://media.giphy.com/media/InbHvSuuHtJe9tPUoP/giphy.gif"   # Câlin de bienvenue
+      - "https://media.giphy.com/media/RXQpFsQ8ID9zsVAjyx/giphy.gif"   # Avengers rassemblés
+      - "https://media.giphy.com/media/dv01JuAyGK11zZKRv5/giphy.gif"   # Captain America
+      - "https://media.giphy.com/media/r0Nl1GCNFzWCLQWamk/giphy.gif"   # Thor
+      - "https://media.giphy.com/media/0m06RUeVtJCt18DO8t/giphy.gif"   # VisionQuest
+      - "https://media.giphy.com/media/yCdjvF1teGxnV86NMA/giphy.gif"   # Super-héros
+
+  # Vérification des nouveaux (serveur → role_verifie) : bouton sous les règles,
+  # code en image à recopier. Code bon : le serveur s'ouvre, le bot accueille
+  # le membre dans {#arrivees} et le mentionne dans {#roles}, puis efface la
+  # mention : lui reçoit la notification, les autres ne voient rien.
+  verification:
+    essais: 3                       # mauvais codes permis avant une pause
+    pause_minutes: 5
+    salon_ping: roles
+    ping: "{membre} 👋 Commence par choisir tes rôles juste ici !"
+    effacer_ping_apres: 5           # secondes
+
+  # Boutons postés dans {#roles}
+  roles_a_choisir:
+    salon: roles
+    equipes: ["🛡️ Avengers", "🧬 X-Men", "🌌 Gardiens de la Galaxie", "🕷️ Spider-Verse", "💀 Vilains"]
+    spoilers: ["🎬 À jour Films", "📺 À jour Séries", "📚 À jour Comics"]
+    leaks: "🕵️ Leaks"
+    notifications: ["🔔 Annonces", "🔔 News Marvel", "🔔 Watch party", "🔔 Événements"]
+
+  # XP gagnée en écrivant et en vocal. Commandes : /niveau, /classement
+  niveaux:
+    salon_annonces: niveaux
+    xp_par_message: [15, 25]        # au hasard entre les deux
+    delai_entre_messages: 60        # secondes : un message par minute rapporte de l'XP
+    xp_par_minute_vocal: 10         # à 2 personnes ou plus, casque non coupé
+    salons_sans_xp: []              # clés de salons, ex. ["memes"]
+    recompenses:                    # niveau → rôle (seul le plus haut est gardé)
+      2: "🔰 Recrue"
+      5: "🕶️ Agent du S.H.I.E.L.D."
+      15: "🦸 Héros"
+      30: "⚡ Légende"
+
+  # Watch parties organisées par les membres, depuis le menu posté dans {#watch-party}
+  # (ou /watchparty). Le bot demande la date, vérifie que le créneau est libre,
+  # propose la liste des films et séries Marvel. Un titre hors liste passe par le staff.
+  watch_parties:
+    salon_panneau: watch-party      # où le bot poste son menu
+    salon_validation: staff         # où le staff valide les titres hors liste
+    niveau_minimum: 5               # le staff peut toujours en créer
+    categorie: "🍿 WATCH PARTIES"
+    # Toutes les watch parties se passent dans ce vocal. Peu avant la séance, il
+    # prend le titre : « 🍿 Watch party · Avengers: Doomsday », puis reprend son nom.
+    vocal: vocal-watch-party
+    renommer_avant_minutes: 10
+    salon_annonces: evenements
+    role_a_mentionner: "🔔 Watch party"
+    max_par_membre: 1               # watch parties à venir par membre
+    duree_heures: 4                 # durée prévue (le vocal reprend ensuite son nom)
+    jours_max: 30                   # date au plus tard dans 30 jours
+    # Liste des films et séries proposés : tenue à jour chaque jour depuis Wikipédia
+    catalogue:
+      categories_wikipedia:
+        - "Film de l'univers cinématographique Marvel"
+        - "Série télévisée de l'univers cinématographique Marvel"
+      exclure: ["TheDailyBugle.net", "WHIH Newsfront", "Marvel's Agents of SHIELD: Vendetta", "Marvel Studios : Rassemblement", "Les Légendes des Studios Marvel"]
+      ajouter: []                   # titres à ajouter à la main, ex. ["Spider-Man: New Generation"]
+
+  # Rejoindre « ➕ Crée ton vocal » ouvre un vocal à soi, réglable par boutons
+  vocaux_perso:
+    salon_createur: createur-vocal
+    nom: "🔊 Vocal de {pseudo}"
+
+  # Tickets privés avec le staff, ouverts depuis {#support}
+  tickets:
+    salon: support
+    salon_archives: logs            # l'historique y est envoyé à la fermeture
+    max_par_membre: 2
+    motifs:                         # "emoji Nom | description"
+      - "❓ Question | Une question sur le serveur ou son fonctionnement"
+      - "🚨 Signalement | Signaler un membre, un message ou un spoiler"
+      - "🤝 Partenariat | Proposer un partenariat ou une collaboration"
+      - "💡 Autre | Tout le reste"
+
+  # Journal de modération : messages supprimés/modifiés, arrivées, sanctions
+  moderation:
+    salon_logs: logs
+
+  # News et leaks récupérés automatiquement
+  news:
+    verifier_toutes_les: 10         # minutes (sites, YouTube)
+    verifier_x_toutes_les: 30       # minutes (comptes X)
+    # X est lu gratuitement via Nitter, un site public qui republie les posts X
+    # en flux RSS. Le bot essaie ces miroirs, puis ceux que status.d420.de donne
+    # en bonne santé. Aucune clé, aucun compte, rien à payer.
+    nitter: ["nitter.netbub.com"]
+    max_par_heure: 4                # par salon, pour ne pas inonder
+    salon_spoilers: news-spoilers   # les news qui spoilent partent ici
+    # Un titre contenant un de ces mots part dans salon_spoilers
+    mots_spoilers: ["spoiler", "spoilers", "mort", "morts", "meurt", "tué", "fin expliquée", "fin du film", "scène post-générique", "post-générique", "scène de fin", "caméo", "caméos", "révélation", "twist", "dies", "death", "killed", "ending explained", "post-credit", "post-credits", "cameo", "cameos"]
+    # Pour les sites généralistes : on ne garde que les articles qui en parlent
+    mots_marvel: ["Marvel", "MCU", "Avengers", "Spider-Man", "X-Men", "Deadpool", "Wolverine", "Thor", "Loki", "Iron Man", "Captain America", "Black Panther", "Doctor Strange", "Docteur Strange", "Fantastic Four", "Quatre Fantastiques", "Thunderbolts", "Daredevil", "Kevin Feige", "Doctor Doom", "Docteur Fatalis", "Blade", "Hulk", "Venom", "Gardiens de la Galaxie", "Guardians of the Galaxy", "Black Widow", "Scarlet Witch", "Ms. Marvel", "Shang-Chi", "Eternals"]
+    sources:
+      # ── X (Twitter) : la source principale, gratuite (voir « nitter » plus haut).
+      # Pseudos sans @. Le bot signale dans la console ceux qu'il ne trouve pas.
+      - nom: "X · comptes officiels"
+        type: x
+        comptes: ["MarvelStudios", "Marvel", "MarvelFR", "DisneyPlusFR"]
+        salon: news
+        marvel_seulement: true      # DisneyPlusFR parle aussi d'autre chose
+      - nom: "X · actu MCU"
+        type: x
+        comptes: ["MCU_Direct", "DiscussingFilm"]
+        salon: news
+        marvel_seulement: true
+      - nom: "X · insiders et leakers"
+        type: x
+        comptes: ["MyTimeToShineH", "DanielRPK", "Cryptic4KQual", "TheInSneider"]
+        salon: fil-leaks
+        marvel_seulement: true
+      # Bandes-annonces officielles (gratuit, en plus de X)
+      - nom: "Marvel Entertainment (YouTube)"
+        url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCvC4D8onUfXzvjTOM-dBfEA"
+        salon: news
+        seulement_si: ["Trailer", "Teaser", "Bande-annonce", "Official Clip", "Sneak Peek", "First Look"]
+        mentionner: "🔔 News Marvel"
+      # Roue de secours : rumeurs de The Direct, seulement quand X est illisible.
+      - nom: "The Direct"
+        url: "https://thedirect.com/rss"
+        salon: fil-leaks
+        marvel_seulement: true
+        seulement_sans_x: true
+        seulement_si: ["rumor", "rumors", "leak", "leaks", "leaked", "insider", "scoop", "report", "reportedly", "set photos", "set photo"]
+
+  # Événements Marvel repérés au Grand Rex (avant-premières, marathons, ciné-concerts…)
+  # et postés dans {#evenements}. Le staff peut en ajouter avec /evenement.
+  evenements:
+    salon: evenements
+    salon_staff: staff        # où le staff reçoit les trouvailles, avec le bouton « Créer l'événement Discord »
+    role_a_mentionner: "🔔 Événements"
+    verifier_toutes_les_heures: 6
+    sources:
+      - nom: "Le Grand Rex"
+        type: grandrex
+        lieu: "Le Grand Rex, 1 boulevard Poissonnière, 75002 Paris"
+        pages: ["https://www.legrandrex.com/cinema", "https://www.legrandrex.com/evenement/"]
+        mots: ["Marvel", "MCU", "Avengers", "Spider-Man", "Spider-Verse", "X-Men", "Deadpool", "Wolverine", "Thor", "Loki", "Iron Man", "Captain America", "Black Panther", "Doctor Strange", "Docteur Strange", "Fantastic Four", "Quatre Fantastiques", "Thunderbolts", "Daredevil", "Hulk", "Venom", "Gardiens de la Galaxie", "Guardians of the Galaxy", "Black Widow", "Shang-Chi", "Éternels", "Doomsday", "Secret Wars"]
+
+  # /annonce : le staff publie une annonce mise en forme
+  annonces:
+    salon: annonces
+    role_a_mentionner: "🔔 Annonces"
+
+  # 📌・pinterest : galerie d'images et image de la semaine
+  galerie:
+    salon: pinterest
+    images_seulement: true        # un message sans image ni lien est retiré (sauf pour le staff)
+    emoji_vote: "⭐"               # le bot l'ajoute sous chaque image
+    image_de_la_semaine:          # mets false pour désactiver
+      jour: dimanche              # lundi, mardi… dimanche
+      heure: 20                   # heure de Paris
+      xp_bonus: 200               # XP offerte au gagnant (0 = rien)
