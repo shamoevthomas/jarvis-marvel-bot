@@ -21,6 +21,7 @@ module.exports = {
       { name: '🍿 Watch parties', value: `Dès le niveau ${b.watchParties.niveauMinimum} : ouvre le menu dans ${lien(b.watchParties.salonPanneau)} (ou \`/watchparty créer\`). Tu choisis la date, le film ou la série, et je crée le vocal et l'événement.\n\`/watchparty liste\` · \`/watchparty annuler\`` },
       { name: '📅 Événements', value: `Avant-premières, soirées et watch parties : ${lien(b.evenements.salon)}.\n\`/evenement liste\`` },
       ...(b.galerie ? [{ name: '📌 Image de la semaine', value: `Poste tes images dans ${lien(b.galerie.salon)} et vote avec ${b.galerie.emoji}${b.galerie.semaine ? ` : la plus étoilée gagne chaque ${['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'][b.galerie.semaine.jour]} à ${b.galerie.semaine.heure}h${b.galerie.semaine.xpBonus ? ` (+${b.galerie.semaine.xpBonus} XP)` : ''}` : ''}.\n\`/galerie classement\`` }] : []),
+      ...(b.bump ? [{ name: '🚀 Bump', value: `Tape \`/bump\` dans ${lien(b.bump.salon)} pour faire remonter le serveur. Je préviens quand c'est de nouveau possible.` }] : []),
       { name: '🔎 Infos', value: '`/infos membre` · `/infos serveur` · `/avatar`' },
       { name: '🔊 Vocal perso', value: `Rejoins ${lien(b.vocauxPerso.salonCreateur)} : ton propre vocal s'ouvre. Règle-le (privé, nom, places, invités) avec les boutons dans son chat.` },
       { name: '🎫 Support', value: `Un souci ? Ouvre un ticket dans ${lien(b.tickets.salon)}.` },
