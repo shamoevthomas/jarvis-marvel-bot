@@ -546,7 +546,7 @@ module.exports = {
       }
 
       const salonStaff = ctx.salonTexte(w.salonValidation);
-      const staff = ctx.rolesStaff();
+      const staff = ctx.rolesStaffAPrevenir();
       const demande = salonStaff ? await salonStaff.send({
         content: `${staff.map((r) => `<@&${r.id}>`).join(' ')} Nouvelle watch party à valider (titre hors de la liste Marvel).`,
         embeds: [ctx.embed().setColor(0xF1C40F).setTitle(`🍿 À valider : ${titre}`.slice(0, 256)).addFields(

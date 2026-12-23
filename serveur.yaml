@@ -24,7 +24,11 @@ serveur:
   # Sous les règles, un bouton montre un code en image à recopier ; code bon,
   # le bot donne ce rôle (tout le serveur s'ouvre). Détails : bot → verification.
   # Les membres déjà là le reçoivent automatiquement la première fois.
-  role_verifie: "✅ Vérifié"
+  role_verifie: "👥 Peuple"
+  # Rôle commun à tout le staff : le bot le donne à ceux qui ont un grade de la
+  # liste "staff" et le retire quand ils n'en ont plus. À @mentionner pour
+  # prévenir toute l'équipe d'un coup.
+  role_staff: "Staff"
   # Supprime les salons absents de ce fichier (les « général » par défaut).
   # Le script affiche la liste et demande avant.
   supprimer_salons_absents: true
@@ -55,6 +59,10 @@ roles:
     couleur: "#F39C12"
     permissions: [CreateEvents, ManageEvents, MentionEveryone, MuteMembers, MoveMembers, PrioritySpeaker]
     separe: true
+  # Commun à toute l'équipe (serveur → role_staff), donné par le bot.
+  # ManageGuild (« Gérer le serveur ») = ajouter des bots et les configurer.
+  - nom: Staff
+    permissions: [ManageGuild]
 
   # Niveaux : donnés par le bot selon l'activité (messages + vocal).
   # Pas de couleur, pour que la couleur d'équipe reste visible.
@@ -93,11 +101,13 @@ roles:
   - nom: "🔔 Watch party"
   - nom: "🔔 Événements"
 
-  # Donné par le bot quand le code de vérification est bon (serveur → role_verifie)
-  - nom: "✅ Vérifié"
+  # Tous les vérifiés, staff compris : donné par le bot quand le code de
+  # vérification est bon (serveur → role_verifie). @Peuple prévient tout le monde.
+  - nom: "👥 Peuple"
+    ancien_nom: "✅ Vérifié"
 
 # Rôles qui voient et écrivent partout (en plus des admins)
-staff: [Fondateur, Modérateur, Animateur]
+staff: [Staff, Fondateur, Modérateur, Animateur]
 
 # Rôles créés par tes autres bots, utilisables dans "voir" et "ecrire"
 # (jamais modifiés). Ex. : roles_externes: ["Ticket Tool"]

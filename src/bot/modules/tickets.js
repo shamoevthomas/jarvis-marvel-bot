@@ -167,6 +167,7 @@ module.exports = {
       const numero = (ctx.db.lireEtat('ticket-compteur') || 0) + 1;
       ctx.db.ecrireEtat('ticket-compteur', numero);
       const staff = ctx.rolesStaff();
+      const aPrevenir = ctx.rolesStaffAPrevenir();
       const salon = await ctx.guild.channels.create({
         name: `ticket-${String(numero).padStart(4, '0')}`,
         type: ChannelType.GuildText,
@@ -184,12 +185,12 @@ module.exports = {
         salon.id, numero, i.user.id, `${motif.emoji ? `${motif.emoji} ` : ''}${motif.nom}`, Date.now());
       const description = i.fields.getTextInputValue('texte');
       const accueil = await salon.send({
-        content: `<@${i.user.id}> ${staff.map((r) => `<@&${r.id}>`).join(' ')}`,
+        content: `<@${i.user.id}> ${aPrevenir.map((r) => `<@&${r.id}>`).join(' ')}`,
         embeds: [ctx.embed().setTitle(`${motif.emoji || '🎫'} Ticket #${numero} · ${motif.nom}`)
           .setDescription(`${description}\n\n*Un membre du staff va te répondre ici. Tu peux ajouter des captures d'écran.*`)
           .setFooter({ text: `Ouvert par ${i.user.tag}` }).setTimestamp()],
         components: [boutonsTicket(null)],
-        allowedMentions: { users: [i.user.id], roles: staff.map((r) => r.id) },
+        allowedMentions: { users: [i.user.id], roles: aPrevenir.map((r) => r.id) },
       });
       await accueil.pin().catch(() => {});
       return repondre(i, `✅ Ton ticket est ouvert : <#${salon.id}>`);

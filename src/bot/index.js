@@ -15,6 +15,7 @@ const MODULES = [
   require('./modules/identite'),
   require('./modules/bienvenue'),
   require('./modules/verification'),
+  require('./modules/equipe'),
   require('./modules/roles'),
   require('./modules/niveaux'),
   require('./modules/watchparty'),

@@ -35,6 +35,11 @@ function creerContexte({ client, guild, config, bot, db }) {
     rolesStaff() {
       return config.staff.map((n) => ctx.role(n)).filter(Boolean);
     },
+    /** Rôles à @mentionner pour prévenir le staff : le rôle commun s'il existe. */
+    rolesStaffAPrevenir() {
+      const commun = ctx.role(config.serveur.roleStaff);
+      return commun ? [commun] : ctx.rolesStaff();
+    },
     /** @param {import('discord.js').GuildMember | null | undefined} membre */
     estStaff(membre) {
       if (!membre) return false;
