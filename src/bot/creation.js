@@ -12,10 +12,17 @@ const RAISON = 'Ajouté depuis serveur.yaml';
  */
 async function roleOuCreer(ctx, nom) {
   const existant = ctx.role(nom);
-  if (existant) return existant;
   const i = ctx.config.roles.findIndex((r) => r.nom === nom);
-  if (i < 0) return null;
+  if (i < 0) return existant;
   const r = ctx.config.roles[i];
+  if (existant) {
+    // Couleur modifiée dans le fichier depuis la création
+    if (r.couleur !== null && existant.colors.primaryColor !== r.couleur) {
+      await existant.edit({ colors: { primaryColor: r.couleur }, reason: RAISON })
+        .then(() => console.log(`  Couleur mise à jour : ${nom}`), (e) => console.error(`  Couleur de ${nom} non changée : ${e.message}`));
+    }
+    return existant;
+  }
   const role = await ctx.guild.roles.create({
     name: r.nom, hoist: r.separe, mentionable: r.mentionnable, permissions: r.permissions,
     ...(r.couleur !== null ? { colors: { primaryColor: r.couleur } } : {}),
