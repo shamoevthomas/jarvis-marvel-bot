@@ -81,6 +81,7 @@ function chargerConfig(fichier = path.join(RACINE, 'serveur.yaml')) {
     masquerArriveesDiscord: s.masquer_arrivees_discord === true,
     roleProprietaire: s.role_proprietaire || null,
     roleVerifie: s.role_verifie ? String(s.role_verifie) : null,
+    roleStaff: s.role_staff ? String(s.role_staff) : null,
     supprimerSalonsAbsents: s.supprimer_salons_absents === true,
     salonsProteges: liste(s.salons_proteges).map(String),
     modele: s.modele && s.modele.nom ? { nom: String(s.modele.nom), description: s.modele.description ? String(s.modele.description) : '' } : null,
@@ -156,6 +157,10 @@ function chargerConfig(fichier = path.join(RACINE, 'serveur.yaml')) {
   };
   for (const n of staff) verifierRole(n, 'staff');
   if (serveur.roleProprietaire) verifierRole(serveur.roleProprietaire, 'serveur.role_proprietaire');
+  if (serveur.roleStaff) {
+    verifierRole(serveur.roleStaff, 'serveur.role_staff');
+    if (!staff.includes(serveur.roleStaff)) erreurs.push(`serveur.role_staff : ajoute « ${serveur.roleStaff} » à la liste "staff".`);
+  }
   if (serveur.roleVerifie) {
     verifierRole(serveur.roleVerifie, 'serveur.role_verifie');
     if (!serveur.salonRegles) erreurs.push('serveur.role_verifie : il faut aussi "salon_regles" (le bouton de vérification y est posté).');
