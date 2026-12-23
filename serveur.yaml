@@ -98,6 +98,7 @@ roles:
   - nom: "🔔 News Marvel"
   - nom: "🔔 Watch party"
   - nom: "🔔 Événements"
+  - nom: "🔔 Bump"
 
   # Donné par le bot quand le code de vérification est bon (serveur → role_verifie)
   - nom: "✅ Vérifié"
@@ -245,6 +246,10 @@ categories:
       - nom: "📸・collections"
         type: texte
         sujet: "Figurines, comics, posters : montre ta collection."
+      - nom: "🚀・bump"
+        cle: bump
+        type: texte
+        sujet: "Tape /bump toutes les 2 h pour faire remonter le serveur sur DISBOARD."
 
   # Un QG privé par équipe (visible seulement par ses membres et le staff)
   - nom: "🏰 QG DES ÉQUIPES"
@@ -512,7 +517,7 @@ bot:
     equipes: ["🛡️ Avengers", "🧬 X-Men", "🌌 Gardiens de la Galaxie", "🕷️ Spider-Verse", "💀 Vilains"]
     spoilers: ["🎬 À jour Films", "📺 À jour Séries", "📚 À jour Comics"]
     leaks: "🕵️ Leaks"
-    notifications: ["🔔 Annonces", "🔔 News Marvel", "🔔 Watch party", "🔔 Événements"]
+    notifications: ["🔔 Annonces", "🔔 News Marvel", "🔔 Watch party", "🔔 Événements", "🔔 Bump"]
 
   # Pseudos en vert : un pseudo qui contient un de ces mots donne le rôle, quelles
   # que soient les majuscules, les accents, les espaces ou l'écriture (« Dr. D00M »).
@@ -520,6 +525,13 @@ bot:
   pseudos_doom:
     role: "👑 Doom"
     mots: ["doom", "fatalis"]
+
+  # Rappel de bump : après un /bump réussi (bot DISBOARD, à inviter soi-même),
+  # le bot mentionne ce rôle dès qu'on peut recommencer.
+  bump:
+    salon: bump
+    role_a_mentionner: "🔔 Bump"
+    delai_minutes: 120              # délai imposé par DISBOARD
 
   # XP gagnée en écrivant et en vocal. Commandes : /niveau, /classement
   niveaux:
