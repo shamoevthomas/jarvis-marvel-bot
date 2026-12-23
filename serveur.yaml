@@ -68,7 +68,7 @@ roles:
   # Au-dessus des niveaux et des équipes pour que le vert l'emporte, mais sous le
   # staff : sinon, prendre ce pseudo suffirait à échapper aux modérateurs.
   - nom: "👑 Doom"
-    couleur: "#1F9D55"
+    couleur: "#125C32"
 
   # Niveaux : donnés par le bot selon l'activité (messages + vocal).
   # Pas de couleur, pour que la couleur d'équipe reste visible.
