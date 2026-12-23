@@ -15,9 +15,7 @@ const MODULES = [
   require('./modules/identite'),
   require('./modules/bienvenue'),
   require('./modules/verification'),
-  // Avant « roles » : ils créent leurs rôles, que le panneau de boutons propose
   require('./modules/doom'),
-  require('./modules/bump'),
   require('./modules/roles'),
   require('./modules/niveaux'),
   require('./modules/watchparty'),

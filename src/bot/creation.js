@@ -1,8 +1,6 @@
 // @ts-check
-// Crée au démarrage un rôle ou un salon de serveur.yaml qui n'existe pas encore,
+// Crée au démarrage un rôle de serveur.yaml qui n'existe pas encore,
 // pour qu'une nouveauté marche sans relancer « npm run construire ».
-
-const { ChannelType } = require('discord.js');
 
 const RAISON = 'Ajouté depuis serveur.yaml';
 
@@ -38,24 +36,4 @@ async function roleOuCreer(ctx, nom) {
   return role;
 }
 
-/**
- * Salon texte ouvert aux mêmes personnes que sa catégorie.
- * @param {import('./contexte').Contexte} ctx @param {string} cle
- */
-async function salonTexteOuCreer(ctx, cle) {
-  const existant = ctx.salonTexte(cle);
-  if (existant) return existant;
-  const element = ctx.config.trouver(cle);
-  const parent = element && /** @type {any} */ (ctx.salon(element.categorie.nom));
-  if (!parent) return null; // sans catégorie, le salon serait ouvert à tous
-  const salon = await ctx.guild.channels.create({
-    name: element.nom, type: ChannelType.GuildText, parent: parent.id,
-    topic: ctx.remplir(element.sujet || ''),
-    permissionOverwrites: [...parent.permissionOverwrites.cache.values()],
-    reason: RAISON,
-  });
-  console.log(`  Salon créé : ${element.nom}`);
-  return salon;
-}
-
-module.exports = { roleOuCreer, salonTexteOuCreer };
+module.exports = { roleOuCreer };

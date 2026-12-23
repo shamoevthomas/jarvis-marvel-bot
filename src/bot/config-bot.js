@@ -259,19 +259,10 @@ function chargerConfigBot(config, fichier = path.join(RACINE, 'serveur.yaml')) {
   if (pseudosDoom && !pseudosDoom.role) erreurs.push('bot → pseudos_doom.role : manquant.');
   if (pseudosDoom && !pseudosDoom.mots.length) erreurs.push('bot → pseudos_doom.mots : au moins un mot.');
 
-  // ── Rappel de bump (DISBOARD) ────────────────────────────────────
-  const bu = b.bump || null;
-  const bump = bu ? {
-    salon: salon(bu.salon, 'bump.salon'),
-    role: role(bu.role_a_mentionner, 'bump.role_a_mentionner'),
-    delaiMinutes: nombre(bu.delai_minutes, 120, 1, 1440, 'bump.delai_minutes'),
-  } : null;
-  if (bump && !bump.role) erreurs.push('bot → bump.role_a_mentionner : manquant.');
-
   return {
     bot: {
       nom, avatar, statut: b.statut ? String(b.statut) : null,
-      bienvenue, rolesAChoisir, niveaux, watchParties, vocauxPerso, tickets, moderation, news, evenements, annonces, galerie, verification, pseudosDoom, bump,
+      bienvenue, rolesAChoisir, niveaux, watchParties, vocauxPerso, tickets, moderation, news, evenements, annonces, galerie, verification, pseudosDoom,
     },
     erreurs,
   };
